@@ -7,6 +7,8 @@
 // Layout only; colours and fonts come from aco-theme via style.css.
 // ============================================================================
 {
+    // The clock module is rendered by aco-theme (24 h / 12 h, `aco-theme clock`).
+    "include": ["~/.config/aco/theme/waybar/clock.jsonc"],
     "layer": "top",
     "position": "top",
     "height": 32,
@@ -125,13 +127,6 @@
         ]
     },
 
-    "clock": {
-        // Day and month names follow the system locale (LC_TIME).
-        "format": "{:%a %d. %b  %H:%M}",
-        "tooltip-format": "<tt>{calendar}</tt>",
-        "interval": 15,
-        "on-click": "~/.config/swaync/panel.sh notifications"
-    },
 
     // Only visible while notifications wait or "Nicht stören" is on.
     "custom/notifications": {
