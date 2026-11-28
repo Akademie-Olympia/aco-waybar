@@ -38,16 +38,16 @@
             "com.mitchellh.ghostty": "Terminal",
             "firefox": "Firefox",
             "obsidian": "Obsidian",
-            "org.kde.dolphin": "Dateien",
+            "org.kde.dolphin": "Files",
             "io.github.celluloid_player.Celluloid": "Celluloid",
-            "io.bassi.Amberol": "Musik",
-            "org.aco.Settings": "Einstellungen",
-            "org.aco.Music": "Musik",
+            "io.bassi.Amberol": "Music",
+            "org.aco.Settings": "Settings",
+            "org.aco.Music": "Music",
             "org.aco.Video": "Video",
-            "org.aco.Images": "Bilder",
+            "org.aco.Images": "Images",
             "org.aco.Pdf": "PDF",
             "org.aco.Edit": "Editor",
-            "org.aco.Files": "Dateien",
+            "org.aco.Files": "Files",
             "com.gabm.satty": "Screenshot"
         }
     },
@@ -81,7 +81,7 @@
         "format-disconnected": "󰤭",
         "tooltip-format-wifi": "{essid} · {signalStrength}%",
         "tooltip-format-ethernet": "{ifname} · {ipaddr}",
-        "tooltip-format-disconnected": "Nicht verbunden",
+        "tooltip-format-disconnected": "Not connected",
         "on-click": "aco-settings network"
     },
 
@@ -89,7 +89,7 @@
         "format": "{icon}",
         "format-muted": "󰝟",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
-        "tooltip-format": "Lautstärke {volume}%",
+        "tooltip-format": "Volume {volume}%",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right": "aco-settings sound",
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+",
@@ -112,7 +112,7 @@
     "backlight": {
         "format": "{icon}",
         "format-icons": ["󰃞", "󰃟", "󰃠"],
-        "tooltip-format": "Helligkeit {percent}%",
+        "tooltip-format": "Brightness {percent}%",
         "on-scroll-up": "brightnessctl -e4 -n2 set 2%+",
         "on-scroll-down": "brightnessctl -e4 -n2 set 2%-"
     },
@@ -138,7 +138,7 @@
     },
 
 
-    // Only visible while notifications wait or "Nicht stören" is on.
+    // Only visible while notifications wait or Do Not Disturb is on.
     "custom/notifications": {
         "format": "{icon}",
         "format-icons": {
@@ -151,7 +151,7 @@
             "dnd-inhibited-notification": "󰂛",
             "dnd-inhibited-none": "󰂛"
         },
-        "tooltip-format": "Mitteilungen (Rechtsklick: Nicht stören)",
+        "tooltip-format": "Notifications (right-click: Do Not Disturb)",
         "return-type": "json",
         "exec-if": "command -v swaync-client",
         "exec": "swaync-client -swb",
@@ -163,7 +163,7 @@
     // Compact control centre below the bar, like on a Mac.
     "custom/control-centre": {
         "format": "󰔡",
-        "tooltip-format": "Kontrollzentrum",
+        "tooltip-format": "Control Centre",
         "on-click": "~/.config/swaync/panel.sh control"
     }
 }
