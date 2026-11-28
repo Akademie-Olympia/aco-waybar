@@ -58,6 +58,15 @@ tooltip label {
     font-size: 15px;
 }
 
+/* Window mode (Super + M): a small accent pill with the key hint. */
+#submap {
+    padding: 0 10px;
+    margin: 4px 6px;
+    border-radius: 999px;
+    color: @on_accent;
+    background: @accent;
+}
+
 #window {
     font-weight: 700;
     padding-left: 4px;

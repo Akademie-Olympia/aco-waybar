@@ -14,8 +14,18 @@
     "height": 32,
     "spacing": 0,
 
-    "modules-left": ["custom/arch", "hyprland/workspaces", "hyprland/window"],
+    "modules-left": ["custom/arch", "hyprland/workspaces", "hyprland/window", "hyprland/submap"],
     "modules-right": ["tray", "privacy", "custom/notifications", "bluetooth", "wireplumber", "backlight", "battery", "network", "custom/control-centre", "clock"],
+
+    // Shown only while the window mode (Super + M, see hypr/windows.lua) is on.
+    "hyprland/submap": {
+        "format": "{icon}",
+        "icons": {
+            "windows": "󰖲 Window mode · 1–9 monitor · ←→ move · G fetch · S send · B back · Esc"
+        },
+        "max-length": 100,
+        "tooltip": false
+    },
 
     "hyprland/window": {
         "format": "{class}",
