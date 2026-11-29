@@ -48,6 +48,8 @@
             "org.aco.Pdf": "PDF",
             "org.aco.Edit": "Editor",
             "org.aco.Files": "Files",
+            "org.aco.Clock": "Clock",
+            "org.aco.Clock.Alarm": "Alarm",
             "com.gabm.satty": "Screenshot"
         }
     },
