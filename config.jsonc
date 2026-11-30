@@ -15,7 +15,7 @@
     "spacing": 0,
 
     "modules-left": ["custom/arch", "hyprland/workspaces", "hyprland/window", "hyprland/submap"],
-    "modules-right": ["tray", "privacy", "custom/notifications", "bluetooth", "wireplumber", "backlight", "battery", "network", "custom/control-centre", "clock"],
+    "modules-right": ["tray", "privacy", "custom/focus", "custom/notifications", "bluetooth", "wireplumber", "backlight", "battery", "network", "custom/control-centre", "clock"],
 
     // Shown only while the window mode (Super + M, see hypr/windows.lua) is on.
     "hyprland/submap": {
@@ -84,7 +84,9 @@
         "tooltip-format-wifi": "{essid} · {signalStrength}%",
         "tooltip-format-ethernet": "{ifname} · {ipaddr}",
         "tooltip-format-disconnected": "Not connected",
-        "on-click": "aco-settings network"
+        // Left: the Wi-Fi menu (aco-panel); right: the settings page.
+        "on-click": "aco-panel-open network",
+        "on-click-right": "aco-settings network"
     },
 
     "wireplumber": {
@@ -92,7 +94,9 @@
         "format-muted": "󰝟",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
         "tooltip-format": "Volume {volume}%",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        // Left: volume and devices; middle: mute; right: the settings page.
+        "on-click": "aco-panel-open sound",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right": "aco-settings sound",
         "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+",
         "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-",
@@ -115,17 +119,26 @@
         "format": "{icon}",
         "format-icons": ["󰃞", "󰃟", "󰃠"],
         "tooltip-format": "Brightness {percent}%",
+        "on-click": "aco-panel-open display",
+        "on-click-right": "aco-settings displays",
         "on-scroll-up": "brightnessctl -e4 -n2 set 2%+",
         "on-scroll-down": "brightnessctl -e4 -n2 set 2%-"
     },
 
-    // Only visible while a device is connected.
+    // Visible while Bluetooth is on (brighter with a device connected), so the
+    // menu for connecting one is always reachable; hidden when off or absent.
     "bluetooth": {
-        "format": "",
+        "format": "󰂯",
+        "format-on": "󰂯",
+        "format-off": "",
+        "format-disabled": "",
+        "format-no-controller": "",
         "format-connected": "󰂱",
+        "tooltip-format": "Bluetooth",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
-        "on-click": "aco-settings bluetooth"
+        "on-click": "aco-panel-open bluetooth",
+        "on-click-right": "aco-settings bluetooth"
     },
 
     // Shows a dot while the microphone or screen sharing is in use.
@@ -162,10 +175,23 @@
         "escape": true
     },
 
-    // Compact control centre below the bar, like on a Mac.
+    // Compact control centre below the bar, like on a Mac; right-click: appearance.
     "custom/control-centre": {
         "format": "󰔡",
-        "tooltip-format": "Control Centre",
-        "on-click": "~/.config/swaync/panel.sh control"
+        "tooltip-format": "Control Centre (right-click: appearance)",
+        "on-click": "~/.config/swaync/panel.sh control",
+        "on-click-right": "aco-panel-open appearance"
+    },
+
+    // The active focus mode (aco-focus); hidden while none is on. Click: choose a
+    // mode; right-click: off. aco-focus refreshes it with signal 9.
+    "custom/focus": {
+        "return-type": "json",
+        "exec-if": "command -v aco-focus",
+        "exec": "aco-focus waybar",
+        "interval": 60,
+        "signal": 9,
+        "on-click": "aco-panel-open focus",
+        "on-click-right": "aco-focus off"
     }
 }

@@ -1,12 +1,12 @@
 # Package-local recipe. Stage checksummed sources with packaging/arch/build.sh.
 pkgname=aco-arch-dotfiles-waybar
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Waybar panel configuration'
 arch=('any')
 url='https://github.com/Akademie-Olympia/aco-arch-dotfiles'
 license=('LicenseRef-arch-dotfiles-bundle')
-depends=('aco-arch-dotfiles-core>=0.3.0' 'aco-arch-dotfiles-aco-theme>=0.4.0' 'waybar' 'ttf-jetbrains-mono-nerd' 'wireplumber' 'hyprland' 'hyprlock')
+depends=('aco-arch-dotfiles-core>=0.3.0' 'aco-arch-dotfiles-aco-theme>=0.4.0' 'waybar' 'ttf-jetbrains-mono-nerd' 'wireplumber' 'hyprland' 'hyprlock' 'aco-arch-dotfiles-panel')
 optdepends=('networkmanager: network module and nmtui' 'bluez-utils: bluetooth module' 'power-profiles-daemon: power-profiles module')
 replaces=('arch-dotfiles-waybar')
 conflicts=('arch-dotfiles-waybar')
